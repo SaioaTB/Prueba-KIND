@@ -157,7 +157,7 @@ wait for 30 seconds, do `--wait 30s`, for 5 minutes do `--wait 5m`, etc.
 
 More usage can be discovered with `kind create cluster --help`.
 
-The kind can auto-detect the [docker], [podman], or [nerdctl] installed and choose the available one. If you want to turn off the auto-detect, use the environment variable `KIND_EXPERIMENTAL_PROVIDER=docker`, `KIND_EXPERIMENTAL_PROVIDER=podman` or `KIND_EXPERIMENTAL_PROVIDER=nerdctl` to
+kind can auto-detect the [docker], [podman], or [nerdctl] installed and choose the available one. If you want to turn off the auto-detect, use the environment variable `KIND_EXPERIMENTAL_PROVIDER=docker`, `KIND_EXPERIMENTAL_PROVIDER=podman` or `KIND_EXPERIMENTAL_PROVIDER=nerdctl` to
 select the runtime.
 
 ## Interacting With Your Cluster
@@ -218,13 +218,13 @@ context name `kind` and delete that cluster.
 
 ## Loading an Image Into Your Cluster
 
-Docker images can be loaded into your cluster nodes with:
+You can also load more than one image at once by passing multiple image names:
 
-`kind load docker-image my-custom-image-0 my-custom-image-1`
+```bash
+kind load docker-image my-app:latest my-db:latest my-cache:latest
 
-> **Note**: If using a named cluster you will need to specify the name of the
-> cluster you wish to load the images into:
-> `kind load docker-image my-custom-image-0 my-custom-image-1 --name kind-2`
+
+
 
 Additionally, image archives can be loaded with:
 `kind load image-archive /my-image-archive.tar`
@@ -494,3 +494,18 @@ kind, the Kubernetes cluster itself, etc.
 [customize control plane with kubeadm]: https://kubernetes.io/docs/setup/independent/control-plane-flags/
 [access multiple clusters]: https://kubernetes.io/docs/tasks/access-application-cluster/configure-access-multiple-clusters/
 [release notes]: https://github.com/kubernetes-sigs/kind/releases
+
+### Loading an Image Into Your Cluster
+
+You can load an image into your cluster with:
+
+```bash
+kind load docker-image my-app:latest --name test-cluster
+```
+
+You can also load more than one image at once by passing multiple image names:
+
+```bash
+kind load docker-image my-app:latest my-db:latest my-cache:latest --name test-cluster
+```
+

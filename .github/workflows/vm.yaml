@@ -38,13 +38,13 @@ jobs:
 
       - name: Set up Go
         id: go
-        uses: actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00 # v6.0.0
+        uses: actions/setup-go@4dc6199c7b1a012772edbd06daecab0f50c9053c # v6.1.0
         with:
           go-version: ${{ steps.golangversion.outputs.go_version }}
           check-latest: true
 
       - name: "Install Lima"
-        uses: lima-vm/lima-actions/setup@03b96d61959e83b2c737e44162c3088e81de0886 # v1
+        uses: lima-vm/lima-actions/setup@55627e31b78637bf254a8b2a14da8ea7d12564e5 # v1
         id: lima-actions-setup
 
       - name: "Cache ~/.cache/lima"
